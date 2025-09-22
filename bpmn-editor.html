@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BPMN Editor</title>
+  <script src="https://unpkg.com/bpmn-js@11.5.0/dist/bpmn-modeler.development.js"></script>
+  <style>
+    html, body, #canvas {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas"></div>
+  <script>
+    const bpmnModeler = new BpmnJS({ container: '#canvas' });
+
+    const diagramXML = `<?xml version="1.0" encoding="UTF-8"?>
+    <definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 targetNamespace="http://bpmn.io/schema/bpmn">
+      <process id="Process_1" isExecutable="false">
+        <startEvent id="StartEvent_1"/>
+      </process>
+    </definitions>`;
+
+    bpmnModeler.importXML(diagramXML);
+  </script>
+</body>
+</html>
